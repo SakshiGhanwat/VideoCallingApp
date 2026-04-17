@@ -1,13 +1,195 @@
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+:root {
+    --bg-dark: #0b0e14;
+    --card-bg: #161b22;
+    --accent-blue: #2d8cff;
+    --text-main: #ffffff;
+    --text-dim: #8b949e;
+    --danger: #ff4d4d;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+* {
+    margin: 0;
+    padding: 0;
+    box-box-sizing: border-box;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.main-container {
+    display: flex;
+    width: 90%;
+    max-width: 1200px;
+    height: 80vh;
+    background: #0d1117;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    border: 1px solid #30363d;
+}
+
+/* --- Left Side Styling --- */
+.visual-section {
+    flex: 1.5;
+    background: radial-gradient(circle at top left, #1a1f2e, #0b0e14);
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    border-right: 1px solid #30363d;
+}
+
+.glass-card {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(10px);
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    position: relative;
+}
+
+.main-video {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 20px;
+    background: url('https://media.istockphoto.com/id/2239108174/photo/smiling-female-taking-selfie-and-showing-greeting-gesture-waving-hand.jpg?s=2048x2048&w=is&k=20&c=04LO_jSwclAaK65vy5iJfTex8-mbUCuKmsgQfEVsR90=') center/cover;
+}
+
+.user-tag {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background: rgba(0,0,0,0.5);
+    padding: 5px 12px;
+    border-radius: 8px;
+    font-size: 0.8rem;
+}
+
+.controls {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+  
+}
+
+.btn-circle {
+    width: 40px;
+    height: 40px;
+    border-radius:50%;
+  background-color: black;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-circle:hover { background: rgba(8, 8, 8, 0.2); }
+.btn-circle.hangup { background: var(--danger); }
+
+.participants-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    height: 100px;
+}
+
+.mini-card {
+    background: var(--card-bg);
+    border-radius: 12px;
+    display: flex;
+    align-items: flex-end;
+    padding: 10px;
+    font-size: 0.7rem;
+    border: 1px solid #30363d;
+    /* background-image: linear-gradient(45deg, #1c2128, #2d333b); */
+     background: url('https://images.unsplash.com/photo-1758874384113-4059f76860c5?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MjB8fHNpbmdsZSUyMG1hbiUyMHZpZGVvJTIwY2FsbCUyMHdpdGglMjBmYW1pbHl8ZW58MHx8MHx8fDA%3D') center/cover;
+}
+
+/* --- Right Side Styling --- */
+.form-section {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    background: #0d1117;
+}
+
+.form-wrapper {
+    width: 100%;
+    max-width: 320px;
+}
+
+h2 {
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+p {
+    color: var(--text-dim);
+    margin-bottom: 30px;
+    line-height: 1.5;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+input[type='text'] {
+    width: 100%;
+    padding: 14px 18px;
+    border-radius: 12px;
+    border: 1px solid #30363d;
+    background: #161b22;
+    color: white;
+    font-size: 1rem;
+    outline: none;
+    transition: border 0.3s;
+}
+
+input[type='text']:focus {
+    border-color: var(--accent-blue);
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    border-radius: 12px;
+    border: none;
+    background: var(--accent-blue);
+    color: white;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: transform 0.2s, opacity 0.2s;
+}
+
+button:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+/* Desktop Responsiveness */
+@media (max-width: 900px) {
+    .main-container {
+        flex-direction: column;
+        height: auto;
+        width: 95%;
+    }
+    .visual-section { height: 400px; }
 }
